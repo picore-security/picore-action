@@ -31,7 +31,7 @@ outputs:
 runs:
   using: docker
   # Keep in sync with ../action.yml.
-  image: docker://ghcr.io/picore-security/picore-cli:0.1.2@sha256:84c4df5818e08322f4624e271f6d165e3d2ac3e7df10675f2c31536db57be82a
+  image: docker://ghcr.io/picore-security/picore-cli:0.1.3@sha256:7f6a75a280a7fcb3cf17e56a57e842f306fc0b780a5fc22bc62166d6cd6dc200
   args: [upload, scan]
   env:
     PICORE_FROM_DIR: ${{ inputs.output-dir }}
