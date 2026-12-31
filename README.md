@@ -93,6 +93,7 @@ jobs:
 | `scan-types` | `all` | `all` runs every scan type of the picore image (new types are picked up automatically), or a comma-separated list: `code-security`, `dependency`, `secret`, `iac`, `code-quality`, `sbom` |
 | `path` | `.` | Directory to scan, relative to the workspace (e.g. `services/api` in a monorepo). Finding paths stay relative to the repository root |
 | `skip-dirs` | | Comma-separated directories to skip (`node_modules` is always skipped) |
+| `interfile` | `auto` | Cross-file analysis of the code security rules: `auto` (off on pull requests, on for pushes and scheduled runs), `on` or `off`. The within-file analysis always runs. |
 | `sarif` | `false` | Also write SARIF files (one per tool, in `<output-dir>/sarif`) |
 | `output-dir` | `picore-results` | Where results are written |
 

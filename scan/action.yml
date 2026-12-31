@@ -11,6 +11,9 @@ inputs:
   skip-dirs:
     description: Comma-separated directories to skip (node_modules is always skipped)
     default: ""
+  interfile:
+    description: "Cross-file analysis of the code security rules: auto (off on pull requests, where it would take minutes on a large repository; on for pushes and scheduled runs), on or off"
+    default: auto
   sarif:
     description: Also produce SARIF files for GitHub Code Scanning (one per tool, in <output-dir>/sarif)
     default: "false"
@@ -39,12 +42,13 @@ outputs:
 runs:
   using: docker
   # Keep in sync with ../action.yml.
-  image: docker://ghcr.io/picore-security/picore-cli:0.1.3@sha256:7f6a75a280a7fcb3cf17e56a57e842f306fc0b780a5fc22bc62166d6cd6dc200
+  image: docker://ghcr.io/picore-security/picore-cli:0.1.4@sha256:8f9ec40153f1c757a1bb5e4f8978a9de01e972a009938dfba7ff03ff16d3c338
   args: [scan]
   env:
     PICORE_SCAN_TYPES: ${{ inputs.scan-types }}
     PICORE_SCAN_PATH: ${{ inputs.path }}
     PICORE_SKIP_DIRS: ${{ inputs.skip-dirs }}
     PICORE_SARIF: ${{ inputs.sarif }}
+    PICORE_INTERFILE: ${{ inputs.interfile }}
     PICORE_OUTPUT_DIR: ${{ inputs.output-dir }}
     PICORE_UPLOAD: "false"
