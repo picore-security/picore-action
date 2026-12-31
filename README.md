@@ -94,6 +94,9 @@ jobs:
 | `path` | `.` | Directory to scan, relative to the workspace (e.g. `services/api` in a monorepo). Finding paths stay relative to the repository root |
 | `skip-dirs` | | Comma-separated directories to skip (`node_modules` is always skipped) |
 | `interfile` | `auto` | Cross-file analysis of the code security rules: `auto` (off on pull requests, on for pushes and scheduled runs), `on` or `off`. The within-file analysis always runs. |
+| `branch` | the run's branch | Branch being built (by default the pull request's source branch, else the pushed branch) |
+| `default-branch` | from the event | The repository's default branch |
+| `pull-request` | from the event | Whether the run builds a pull request (`true` or `false`): `interfile: auto` turns cross-file analysis off on pull requests |
 | `sarif` | `false` | Also write SARIF files (one per tool, in `<output-dir>/sarif`) |
 | `output-dir` | `picore-results` | Where results are written |
 
